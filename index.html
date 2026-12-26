@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Terra Coffee</title>
+<meta name="claude:search" content="Terra Coffee cafe website in an Italian coffee bar style, in Kazakh and Russian. Visitors browse the menu, build a cart, send the order through WhatsApp and open the location in 2GIS.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--ink:#14110f;--mute:#75706a;--acc:#ff5a1f;--green:#1f4d3a;--line:#e6e1d9}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif}
+h1,h2,h3{font-family:"Tenor Sans",Montserrat,system-ui,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.15}
+nav b,.hero h1{text-transform:uppercase;letter-spacing:.08em}
+h2{font-size:clamp(1.7rem,6vw,2.6rem)}
+section{max-width:1040px;margin:0 auto;padding:44px 16px}
+button,.btn{font:600 .9rem Montserrat,system-ui,sans-serif;border:0;border-radius:14px;padding:13px 22px;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;display:inline-block;transition:transform .15s}
+button:hover,.btn:hover{transform:translateY(-2px)}
+.btn.alt{background:var(--acc)}
+.sub{color:var(--mute);margin:6px 0 22px}
+[hidden]{display:none!important}
+nav{position:sticky;top:10px;z-index:5;max-width:1008px;margin:10px auto 0;width:calc(100% - 24px);display:flex;gap:18px;align-items:center;padding:10px 12px 10px 18px;background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px}
+nav b{font:400 1.15rem "Tenor Sans",Montserrat,sans-serif;margin-right:auto;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600}
+nav button{padding:7px 13px}
+@media(max-width:560px){nav a{display:none}}
+.hero{max-width:1008px;margin:14px auto 0;width:calc(100% - 24px);background:var(--green);color:#fff;border-radius:28px;padding:44px 26px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(2.3rem,7.5vw,4.4rem);margin:14px 0}
+.hero p{max-width:440px;opacity:.85;margin-bottom:24px}
+.hero .sub{display:inline-block;margin:0;color:#fff;border:1px solid #ffffff55;border-radius:30px;padding:5px 14px;font-size:.85rem}
+.hero .btn{margin:0 6px 8px 0}.hero .btn:not(.alt){background:#fff;color:var(--ink)}
+.hero svg{width:100%;max-width:290px;justify-self:center}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg{max-width:210px;order:-1}}
+#menu h2,#order h2{margin-bottom:18px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 16px}
+@media(min-width:700px){.tabs{flex-wrap:wrap}}
+.tabs button{background:var(--card);color:var(--ink);border:1px solid var(--line);flex:none}
+.tabs button.on{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+.item{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.item h3{font:600 1rem/1.35 Montserrat,system-ui,sans-serif}
+.item div{display:flex;flex-wrap:wrap;gap:6px}
+.item button{background:var(--bg);color:var(--ink);padding:8px 8px 8px 12px;display:flex;align-items:center;gap:8px}
+.item button b{background:var(--acc);color:#fff;border-radius:9px;width:26px;height:26px;line-height:25px;font-size:1.1rem}
+.note{font-size:.84rem;color:var(--mute);margin-top:14px}
+.box{background:var(--card);border-radius:28px;padding:22px;max-width:560px}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row span:first-child{margin-right:auto;font-weight:600}
+.row button{width:32px;height:32px;padding:0;background:var(--bg);color:var(--ink)}
+.total{font:400 1.4rem "Tenor Sans",Montserrat,sans-serif;padding:16px 0}
+input,select,textarea{width:100%;font:inherit;padding:13px 15px;border:1px solid transparent;border-radius:14px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ink)}
+#msg{min-height:1.4em;color:var(--acc);font-weight:600}
+.send{display:flex;gap:8px;flex-wrap:wrap}.send>*{flex:1;text-align:center}
+.visit{max-width:1008px;width:calc(100% - 24px);margin:0 auto 90px;background:var(--ink);color:#fff;border-radius:28px;padding:40px 26px}
+.visit p{margin:8px 0;opacity:.85}.visit .btn{margin-top:14px;background:var(--acc)}
+#bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:6;white-space:nowrap;box-shadow:0 8px 26px #0005}
+@media(max-width:700px){
+html{scroll-padding-top:70px}
+nav{top:6px;margin-top:6px;width:calc(100% - 16px);gap:12px;padding:7px 8px 7px 14px;border-radius:16px}
+nav b{font-size:.98rem}
+nav a{display:inline;font-size:.82rem}nav a[href="#map"],nav a[href="#menu"]{display:none}
+nav button{min-height:40px}
+.hero{width:calc(100% - 16px);margin-top:8px;padding:22px 18px;border-radius:22px;gap:0;text-align:center}
+.hero svg{display:none}
+.hero h1{font-size:clamp(1.9rem,10vw,3rem);margin:12px 0 8px}
+.hero p{font-size:.92rem;margin:0 auto 16px}
+.hero .btn{display:block;margin:8px 0 0}
+section{padding:30px 10px}
+.sub{margin-bottom:12px}
+#menu h2{margin-bottom:12px}
+#menu .tabs{position:sticky;top:64px;z-index:4;background:var(--bg);margin:0 -10px;padding:8px 10px;scrollbar-width:none}
+.tabs button{padding:11px 16px;min-height:44px}
+#grid{scroll-margin-top:130px}
+.grid{gap:8px}
+.item{padding:10px 10px 10px 14px;border-radius:16px;gap:8px;flex-direction:row;flex-wrap:wrap;align-items:center}
+.item h3{flex:1 1 130px;font-size:.93rem}
+.item button{min-height:44px}
+.box{padding:16px;border-radius:22px}
+.row button{width:40px;height:40px}
+.send{flex-direction:column}.send>*{padding:15px}
+.visit{width:calc(100% - 16px);text-align:center}.visit .btn{display:block;padding:15px}
+#bar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));transform:none;text-align:center;padding:16px}
+#bar:hover{transform:none}
+}
+.hero,.hero.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;min-height:min(78vh,640px);background:#2a160c}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0003,#0006 45%,#000c)}
+.hero p{margin-left:auto;margin-right:auto;opacity:.95}
+.hero .sub{background:#0005}
+.hero h1{text-shadow:0 2px 18px #0008}
+@media(max-width:700px){.hero,.hero.hero{min-height:calc(100svh - 80px);max-height:720px}}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:8px;margin-top:18px;text-align:left}
+.rev{margin:0;background:#fff;color:var(--ink);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:flex-start}
+.rev img{width:64px;height:64px;flex:none;border-radius:10px;object-fit:cover}
+.rev figcaption{min-width:0;font-size:.82rem;line-height:1.4}.rev small{display:block;color:var(--mute);font-size:.72rem}.rev i{color:#f5a623;font-style:normal}
+.rev figcaption p{margin:4px 0 0;opacity:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rev{cursor:pointer}.rev.open figcaption p{-webkit-line-clamp:unset}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 4px #8fb4d9;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+.lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;padding:0 14px;border-top:2px solid #0b2a1c}
+.lights i{width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:blink 1.6s infinite alternate}
+.lights i:nth-child(4n+1){--c:#ff4b3e}.lights i:nth-child(4n+2){--c:#ffd23f}.lights i:nth-child(4n+3){--c:#3ddc84}.lights i:nth-child(4n){--c:#4db8ff}
+.lights i:nth-child(even){animation-delay:.8s}
+@keyframes blink{to{opacity:.35}}
+.hero .ny{display:inline-block;margin:0 auto 12px;background:#c8102e;color:#fff;border-radius:30px;padding:7px 16px;font-weight:700;font-size:.85rem;opacity:1}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<nav><b>Terra Coffee</b><a href="#menu" data-t="menu">Мәзір</a><a href="#order" data-t="order">Тапсырыс</a><a href="#map">2ГИС</a><button id="lang">RU</button></nav>
+<header class="hero"><video autoplay muted loop playsinline preload="auto" poster="poster.jpg" aria-hidden="true"><source src="hero.mp4" type="video/mp4"></video><div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><p class="ny" data-t="ny">🎄 Жаңа жыл 2027 құтты болсын!</p><br>
+
+<p class="sub" style="margin:0">Breakfast &amp; Bakery · Қызылорда</p>
+<h1>Terra Coffee</h1>
+<p data-t="lead">Хош иісті кофе, тәтті десерт және асықпайтын әңгіме. Кішкентай италиялық бар атмосферасы.</p>
+<a class="btn" href="#menu" data-t="seeMenu">Мәзірді көру</a> <a class="btn alt" href="#map" data-t="route">Қалай баруға болады</a>
+</div>
+
+</header>
+
+<section id="menu"><h2 data-t="menu">Мәзір</h2><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div></section>
+
+<section id="order"><h2 data-t="order">Тапсырыс</h2>
+<div class="box"><div id="cart"></div><div class="total" id="total"></div>
+<input id="name" data-p="name" placeholder="Атыңыз">
+<select id="type"><option value="0" data-t="take">Өзім алып кетемін</option><option value="1" data-t="table">Үстелде ішемін</option></select>
+<input id="time" data-p="time" placeholder="Қай уақытқа? (мысалы, 15:30)">
+<textarea id="note" rows="2" data-p="note" placeholder="Ескерту (қантсыз, өсімдік сүті...)"></textarea>
+<div class="send"><a class="btn alt" id="wa" href="#order" target="_blank" rel="noopener" data-t="wa">WhatsApp арқылы жіберу</a><button id="copy" data-t="copy">Мәтінді көшіру</button></div>
+<p id="msg"></p><p class="note">WhatsApp: +7 706 849 5959</p></div></section>
+
+<div class="visit" id="map"><h2 data-t="find">Бізді табыңыз</h2><p data-t="addr">Қызылорда, Студенттік Арбат</p><p>★ 4.7 · 2ГИС</p><a class="btn" target="_blank" rel="noopener" href="https://2gis.kz/kyzylorda/firm/70000001117716275" data-t="open">2ГИС картасында ашу</a>
+<div class="revs"><figure class="rev"><img src="r1.jpg" alt="Құлпынай қосылған ботқа" loading="lazy"><figcaption><b>Nuray Zholmakhan</b><small><i aria-label="5/5">★★★★★</i> 17.12.2026 · 2ГИС</small><p>Өте жиі баратын кофейняларымның бірі😍🥹 Бариста Оралхан мен Райм өз істерінің маманы. Атмосферасы өте жайлы. Қызмет…</p></figcaption></figure><figure class="rev"><img src="r2.jpg" alt="Чизкейк пен кофе" loading="lazy"><figcaption><b>Madina Kanaly</b><small><i aria-label="5/5">★★★★★</i> 05.10.2026 · 2ГИС</small><p>Тары чизкейк пен тирамису өте дәмді 😍 Нәзік, жұмсақ, ауызда ериді, обязательно тағы келемін!…</p></figcaption></figure></div></div>
+<a class="btn" id="bar" href="#order" hidden></a>
+
+<script>
+const T={
+kk:{ny:'🎄 Жаңа жыл 2027 құтты болсын!',menu:'Мәзір',order:'Тапсырыс',lead:'Хош иісті кофе, тәтті десерт және асықпайтын әңгіме. Кішкентай италиялық бар атмосферасы.',seeMenu:'Мәзірді көру',route:'Қалай баруға болады',demo:'Бағалар үлгі ретінде қойылған, нақты бағалармен ауыстырылады.',take:'Өзім алып кетемін',table:'Үстелде ішемін',wa:'WhatsApp арқылы жіберу',copy:'Мәтінді көшіру',find:'Бізді табыңыз',addr:'Қызылорда, Студенттік Арбат',open:'2ГИС картасында ашу',name:'Атыңыз',time:'Қай уақытқа? (мысалы, 15:30)',note:'Ескерту (қантсыз, өсімдік сүті...)',empty:'Себет бос. Мәзірден + басыңыз.',total:'Барлығы',hello:'Сәлеметсіз бе! Тапсырыс бергім келеді:',need:'Алдымен мәзірден бірдеңе таңдаңыз.',copied:'Көшірілді',fail:'Көшіру мүмкін болмады',cart:'Себет'},
+ru:{ny:'🎄 С Новым 2027 годом!',menu:'Меню',order:'Заказ',lead:'Ароматный кофе, сладкий десерт и неспешный разговор. Атмосфера маленького итальянского бара.',seeMenu:'Смотреть меню',route:'Как добраться',demo:'Цены указаны для примера и будут заменены на настоящие.',take:'Заберу с собой',table:'Буду в зале',wa:'Отправить в WhatsApp',copy:'Скопировать текст',find:'Найдите нас',addr:'Кызылорда, Студенческий Арбат',open:'Открыть в 2ГИС',name:'Ваше имя',time:'К какому времени? (например, 15:30)',note:'Комментарий (без сахара, растительное молоко...)',empty:'Корзина пуста. Нажмите + в меню.',total:'Итого',hello:'Здравствуйте! Хочу сделать заказ:',need:'Сначала выберите что-нибудь из меню.',copied:'Скопировано',fail:'Не удалось скопировать',cart:'Корзина'}};
+const cats=[["Таңғы ас","Завтраки"],["Тоқаш-нан","Выпечка"],["Десерттер","Десерты"],["Сэндвичтер","Сэндвичи"],["Кофе","Кофе"],["Салқын кофе","Холодный кофе"],["Матча","Матча"],["Лимонадтар","Лимонады"],["Сусындар","Напитки"],["Милкшейктер","Милкшейки"],["Смузи","Смузи"],["Шай","Чай"],["Жапырақты шай","Листовой чай"],["Қытай шайы","Китайский чай"],["Пуровер","Пуровер"],["Қосымша","Дополнительно"]];
+const M=[[0,"Английский завтрак",[2850]],[0,"Французский завтрак",[3850]],[0,"Зелёный завтрак",[3000]],[0,"Ассорти хлеба с маслом",[1950]],[0,"Скрембл с лососем",[3000]],[0,"Брускетта с гуакамоле",[3200]],[0,"Тост с трюфелем",[3100]],[0,"Воздушные сырники с малиной",[2850]],[0,"Овсяная каша",[1850]],[0,"Чиа с гранолой",[2950]],[1,"Круассан миндальный",[1450]],[1,"Круассан фисташковый",[1550]],[1,"Круассан шоколадный",[1350]],[1,"Круассан классический",[750]],[1,"Синнабон классический",[1550]],[1,"Синнабон фисташковый",[1550]],[1,"Синнабон Biscoff",[1550]],[1,"Дениш с голубикой",[1450]],[1,"Дениш с карамелизированным бананом",[1350]],[1,"Дениш с клубникой",[1350]],[1,"Улитка с изюмом",[1250]],[1,"Дениш с инжиром",[1350]],[2,"Блинный торт",[1750]],[2,"Испанский чизкейк",[1600]],[2,"Чизкейк «Тары»",[1700]],[2,"Тирамису классический",[1550]],[2,"Тирамису фисташковый",[1750]],[2,"Кукис с карамелью и фундуком",[1250]],[3,"Панини с курицей",[1550]],[3,"Чиабатта с томленной говядиной",[1990]],[3,"Клаб сендвич с копченной курицей",[1890]],[3,"Клаб сендвич классик",[1890]],[4,"Эспрессо",[890]],[4,"Американо",[1090,1190,1290]],[4,"Латте",[1290,1390]],[4,"Капучино",[1290,1390]],[4,"Флэт Уайт",[1190]],[4,"Раф",[1590]],[4,"Мокко",[1590]],[4,"Какао",[1290]],[5,"Айс Американо",[1290]],[5,"Айс Латте",[1390]],[5,"Айс Капучино",[1390]],[5,"Фраппучино",[1790]],[5,"Гляссе",[1690]],[5,"Бамбл Кофе (на фрешах)",[2590]],[5,"Эспрессо-тоник",[1690]],[6,"Матча",[1590]],[6,"Айс Матча",[1690]],[6,"Iced Matcha Strawberry",[1890]],[6,"Iced Matcha Mango",[1890]],[6,"Анчан Матча",[1590]],[6,"Blue Raf",[1790]],[7,"Апельсин — Грейпфрут",[1590,2950]],[7,"Мохито",[1590,2950]],[7,"Вишня — Яблоко",[1590,2950]],[7,"Манго — Маракуйя",[1590,2950]],[7,"Ананас — Манго",[1590,2950]],[8,"Кола ЖБ 450 мл",[890]],[8,"Кола стекло 250 мл",[990]],[8,"Швепс Тоник",[890]],[9,"Орео",[1890]],[9,"Клубника",[1890]],[9,"Классический милкшейк",[1790]],[10,"Green",[2290]],[10,"Yellow",[2290]],[10,"Red",[2290]],[11,"Ташкентский",[1190,2190]],[11,"Облепиховый",[1190,2190]],[11,"Марокканский",[1190,2090]],[11,"Имбирь — Малина",[1190,2190]],[11,"Чай по-казахски",[1290,2290]],[11,"Karak Tea",[990]],[12,"Чёрный чай",[690,1190]],[12,"Зелёный чай",[690,1190]],[13,"Шэн Пуэр",[1790]],[13,"Да Хун Пао",[1790]],[13,"Те Гуань Инь",[1590]],[13,"Молочный Улун",[1590]],[13,"Сенча",[1390]],[14,"Пуровер",[1790]],[15,"Мёд",[350]],[15,"Сироп",[200]],[15,"Альтернативное молоко",[500]]];
+const $=s=>document.querySelector(s),cart={};let L='kk',cat=0;
+const nm=k=>{const [i,v]=String(k).split(':');return M[i][1]+(M[i][2].length>1?' ('+money(M[i][2][v])+')':'')};
+const price=k=>{const [i,v]=k.split(':');return M[i][2][v]};
+const money=n=>n.toLocaleString('ru-RU')+' ₸';
+const sum=()=>Object.entries(cart).reduce((a,[i,q])=>a+price(i)*q,0);
+function text(){const t=T[L];return [t.hello,...Object.entries(cart).map(([i,q])=>`• ${nm(i)} × ${q} = ${money(price(i)*q)}`),`${t.total}: ${money(sum())}`,t[$('#type').value=='1'?'table':'take'],$('#name').value,$('#time').value,$('#note').value].filter(Boolean).join('\n')}
+function link(){$('#wa').href=Object.keys(cart).length?'https://wa.me/77068495959?text='+encodeURIComponent(text()):'#order'}
+function draw(){const t=T[L];
+const x=$('#tabs').scrollLeft;
+$('#tabs').innerHTML=cats.map((c,i)=>`<button data-c="${i}" class="${i==cat?'on':''}">${c[L=='kk'?0:1]}</button>`).join('');
+$('#tabs').scrollLeft=x;
+$('#grid').innerHTML=M.map((m,i)=>m[0]==cat?`<div class="item"><h3>${m[1]}</h3><div>${m[2].map((p,v)=>`<button data-a="${i}:${v}" aria-label="${m[1]} ${p} ₸"><span>${money(p)}</span> <b>+</b></button>`).join('')}</div></div>`:'').join('');
+const e=Object.entries(cart);
+$('#cart').innerHTML=e.length?e.map(([i,q])=>`<div class="row"><span>${nm(i)}</span><button data-r="${i}">−</button><b>${q}</b><button data-a="${i}">+</button></div>`).join(''):`<p>${t.empty}</p>`;
+$('#total').textContent=t.total+': '+money(sum());
+$('#bar').hidden=!e.length;$('#bar').textContent=`${t.cart}: ${e.reduce((a,x)=>a+x[1],0)} · ${money(sum())}`;link()}
+function setLang(){document.documentElement.lang=L;const t=T[L];document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t[x.dataset.t]);document.querySelectorAll('[data-p]').forEach(x=>x.placeholder=t[x.dataset.p]);$('#lang').textContent=L=='kk'?'RU':'KZ';$('#msg').textContent='';draw()}
+document.addEventListener('click',e=>{const b=e.target.closest('button,#wa');if(!b)return;const d=b.dataset;
+if(d.c){cat=+d.c;draw();$('#grid').scrollIntoView({block:'start'})}
+if(d.a){cart[d.a]=(cart[d.a]||0)+1;draw()}
+if(d.r){if(!--cart[d.r])delete cart[d.r];draw()}
+if(b.id=='lang'){L=L=='kk'?'ru':'kk';setLang()}
+if(b.id=='wa'&&!Object.keys(cart).length){e.preventDefault();$('#msg').textContent=T[L].need}
+if(b.id=='copy'){if(!Object.keys(cart).length){$('#msg').textContent=T[L].need;return}
+navigator.clipboard.writeText(text()).then(()=>$('#msg').textContent=T[L].copied).catch(()=>$('#msg').textContent=T[L].fail)}});
+document.addEventListener('input',link);
+document.querySelectorAll('.rev').forEach(r=>r.addEventListener('click',()=>r.classList.toggle('open')));
+draw();
+$('#snow').innerHTML=Array.from({length:35},()=>{const z=3+Math.random()*5,d=7+Math.random()*9;return `<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.5+Math.random()*.5};animation-duration:${d}s;animation-delay:-${Math.random()*d}s"></i>`}).join('');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=$('.hero video');v.autoplay=false;v.pause()}
+if('IntersectionObserver' in window)new IntersectionObserver(e=>$('#bar').style.visibility=e[0].isIntersecting?'hidden':'',{threshold:.15}).observe($('#order'));
+</script>
+</body>
+</html>
